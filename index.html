@@ -7,37 +7,103 @@
   <title>DigiCre | 記事一覧</title>
   <meta name="description" content="楽天ランキングで見つけた商品をレビューから調べたDigiCreの記事一覧です。">
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f7f7f5; color: #222; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; line-height: 1.75; }
-    header { background: #fff; border-bottom: 1px solid #e8e8e8; }
-    .site-header { max-width: 820px; margin: 0 auto; padding: 20px 24px; }
-    .site-name { margin: 0; font-size: 20px; font-weight: 700; }
-    .site-description { margin: 3px 0 0; color: #666; font-size: 13px; }
-    main { max-width: 820px; margin: 32px auto; padding: 0 24px; }
-    h1 { font-size: 28px; margin: 0 0 20px; }
-    .article-list { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 0 24px; }
-    .article-list p { margin: 0; padding: 16px 0; border-bottom: 1px solid #e8e8e8; }
-    .article-list p:last-child { border-bottom: none; }
-    .article-list a { color: #222; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
-    .article-list a:hover { color: #8e0000; }
-    .article-list a:focus-visible { outline: 2px solid #8e0000; outline-offset: 4px; }
-    .article-list time { display: block; color: #666; font-size: 13px; margin-top: 4px; }
-    footer { max-width: 820px; margin: 0 auto; padding: 0 24px 32px; color: #777; font-size: 12px; text-align: center; }
-    @media (max-width: 600px) { main { margin-top: 20px; padding: 0 12px; } .article-list { padding: 0 16px; } h1 { font-size: 24px; } }
-  </style>
+:root{--ink:#202927;--muted:#68726d;--accent:#a64d36;--green:#24453e;--line:#e4e5df;--paper:#f7f7f2}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}[hidden]{display:none!important}
+.preview{background:#e9eae2;color:#485b52;text-align:center;font-size:12px;padding:8px 12px;letter-spacing:.03em}
+header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1200px;margin:auto;padding:22px 30px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{font-size:36px;font-weight:850;letter-spacing:-2.1px;line-height:1.05;color:var(--green)}.brand span{color:var(--accent)}.tagline{font-size:12px;color:var(--muted);margin-top:7px}.nav{display:flex;gap:24px;align-items:center;font-size:14px;font-weight:600}.nav a:hover{color:var(--accent)}
+main{max-width:1200px;padding:36px 30px 70px;margin:auto}.intro{display:flex;align-items:end;justify-content:space-between;gap:28px;padding:12px 0 30px;border-bottom:1px solid var(--line)}h1{font-size:clamp(30px,4.0vw,48px);line-height:1.35;letter-spacing:-.04em;margin:0;font-weight:750}.intro p{max-width:490px;font-size:15px;color:var(--muted);margin:12px 0 0}.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d8dcd4;border-radius:6px;padding:11px 14px;min-width:265px}.search svg{color:var(--muted);flex:none}.search input{min-width:0;width:100%;border:0;background:transparent;outline:none;font-size:14px}.search:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:29px 0 16px;gap:12px}.section-head h2{font-size:23px;margin:0;letter-spacing:-.03em}.section-head span{font-size:12px;color:var(--muted)}.featured{display:grid;grid-template-columns:1.65fr 1fr;grid-template-rows:1fr 1fr;gap:16px}.card{border:1px solid var(--line);background:white;border-radius:8px;overflow:hidden;transition:box-shadow .18s,transform .18s}.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px #182b2510}.article-link{display:flex;flex-direction:column;height:100%}.photo{display:grid;place-items:center;background:white;overflow:hidden;border-bottom:1px solid var(--line);padding:16px}.photo img{width:100%;height:100%;max-height:220px;object-fit:contain;display:block}.featured .card:first-child{grid-row:span 2}.featured-card:first-child .photo{height:275px;padding:20px}.featured-card:first-child .photo img{max-height:235px}.featured-card:first-child h3{font-size:27px;line-height:1.45}.featured-card:not(:first-child) .article-link{flex-direction:row;align-items:stretch}.featured-card:not(:first-child) .photo{width:42%;flex:none;border-bottom:0;border-right:1px solid var(--line);padding:12px}.featured-card:not(:first-child) .photo img{max-height:165px}.featured-card:not(:first-child) h3{font-size:17px}.card-body{padding:18px;display:flex;flex:1;flex-direction:column;align-items:flex-start}.meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;flex-wrap:wrap}.cat{color:#52665a;background:#edf1ea;font-weight:700;padding:3px 8px;border-radius:3px}.card h3{font-size:17px;line-height:1.6;font-weight:700;letter-spacing:-.02em;margin:11px 0 10px}.summary{font-size:14px;color:var(--muted);margin:0 0 14px}.read{margin-top:auto;font-size:12px;font-weight:700;color:var(--accent);padding-top:7px}.read span{margin-left:6px}.browse{margin-top:40px;scroll-margin-top:20px}.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}.filter button{border:1px solid #d6dbd2;background:white;color:#4e5d54;border-radius:30px;padding:7px 15px;font-size:13px;white-space:nowrap}.filter button.active{background:var(--green);border-color:var(--green);color:white}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid .photo{height:180px}.grid .photo img{max-height:150px}.grid .no-photo .card-body{min-height:165px}.more{display:block;margin:24px auto 0;border:1px solid var(--green);background:transparent;color:var(--green);border-radius:5px;padding:11px 24px;font-weight:700}.empty{padding:24px;text-align:center;color:var(--muted);background:white;border:1px solid var(--line);border-radius:8px}footer{background:var(--green);color:#e7ebe6;padding:34px 30px}.footer-inner{max-width:1140px;margin:auto;display:flex;justify-content:space-between;gap:18px;align-items:center}.footer-title{font-size:24px;font-weight:800;letter-spacing:-1px}.footer-small{font-size:12px;color:#d3dcd5}.footer-links{display:flex;gap:20px;font-size:12px}.footer-links a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.top{padding:18px 16px}.brand{font-size:30px}.nav{gap:12px;font-size:12px}.nav a:first-child{display:none}main{padding:20px 16px 40px}.intro{display:block;padding:4px 0 20px}.search{margin-top:18px}.featured{grid-template-columns:1fr;grid-template-rows:auto}.featured .card:first-child{grid-row:auto}.featured-card:first-child .photo{height:230px}.featured-card:first-child h3{font-size:23px}.featured-card:not(:first-child) .photo{width:36%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-body{padding:12px}.grid .photo{height:125px;padding:8px}.grid .photo img{max-height:105px}.grid .card h3{font-size:14px}.meta{gap:5px;font-size:10px}.footer-inner{align-items:flex-start;flex-direction:column}.section-head h2{font-size:20px}}
+@media(max-width:370px){.tagline{font-size:10px}.grid{grid-template-columns:1fr}.nav{gap:6px}}
+
+/* Bright editorial variation */
+:root{--ink:#17243e;--muted:#526177;--accent:#c33e23;--green:#153b84;--line:#e3e5ee;--paper:#f4f6fb}
+body{background:var(--paper)}
+.preview{background:#14294d;color:#fff;padding:7px 12px}
+header{border-bottom:3px solid #2455be;background:#fff}
+.top{padding-top:23px;padding-bottom:23px}
+.brand{font-size:43px;font-weight:900;color:#173e91;letter-spacing:-3px}
+.brand span{color:#e8522e}
+.tagline{font-size:12px;font-weight:600;color:#536077}
+.nav{gap:20px}
+.nav a{color:#183976}
+.nav a:last-child{background:#173e91;color:white;padding:9px 18px;border-radius:6px}
+.nav a:last-child:hover{background:#2956ba;color:white}
+main{padding-top:24px}
+.intro{position:relative;isolation:isolate;overflow:hidden;padding:35px 38px 35px;border:0;border-radius:15px;background:linear-gradient(112deg,#244bb5 0%,#325bc5 59%,#3d76d9 100%);color:white;box-shadow:0 8px 24px #294db51a;min-height:203px}
+.intro:before,.intro:after{content:"";position:absolute;z-index:-1;pointer-events:none;transform:rotate(-14deg);border-radius:32px}
+.intro:before{width:210px;height:270px;right:-83px;top:-123px;background:#ffbf37}
+.intro:after{width:155px;height:205px;right:-83px;bottom:-97px;background:#f26b48}
+h1{color:#fff;font-size:clamp(33px,4.1vw,52px);line-height:1.24;letter-spacing:-.045em}
+h1 span{color:#ffdc70}
+.intro p{color:#f1f5ff;font-size:15px;margin-top:15px}
+.search{position:relative;background:#fff;color:#17243e;border:2px solid white;min-width:260px;max-width:330px;box-shadow:0 4px 13px #14294d32;border-radius:7px}
+.section-head{margin-top:32px;align-items:center}
+.section-head h2{font-size:25px;color:#152d59;border-left:6px solid #f07439;padding-left:12px;line-height:1.25}
+.section-head span{color:#60718d;font-weight:600}
+.featured{gap:19px}
+.card{border:1px solid #dce1ec;border-radius:12px;box-shadow:0 3px 12px #14294d0b;transition:box-shadow .18s,transform .18s}
+.card:hover{box-shadow:0 10px 24px #14294d21;transform:translateY(-3px)}
+.card:focus-within{outline:3px solid #f2ad3a;outline-offset:3px}
+.featured-card:first-child{border-top:5px solid #ee6a3b}
+.featured-card:nth-child(2){border-top:5px solid #f4b82e}
+.featured-card:nth-child(3){border-top:5px solid #315ac5}
+.featured-card:first-child .photo{height:305px;background:#fff;padding:18px}
+.featured-card:first-child .photo img{max-height:269px}
+.featured-card:first-child .card-body{background:#fff8f1;padding:20px 24px}
+.featured-card:nth-child(2) .card-body{background:#fffae9}
+.featured-card:nth-child(3) .card-body{background:#f0f5ff}
+.featured-card:first-child h3{color:#172f61;font-size:28px}
+.featured-card:not(:first-child) h3{color:#172f61}
+.card h3{font-weight:750}
+.cat{background:#e5ebff;color:#2648a4;border-radius:4px;padding:4px 9px;font-size:11px}
+[data-cat="食品"] .cat{background:#ffe1d5;color:#953217}
+[data-cat="美容"] .cat{background:#fbe0ef;color:#9f2d68}
+[data-cat="ファッション"] .cat{background:#eee4fb;color:#6942a0}
+[data-cat="暮らし"] .cat{background:#d6f2ed;color:#116c62}
+[data-cat="家電・健康"] .cat{background:#e0e9ff;color:#284c9a}
+[data-cat="本・その他"] .cat{background:#f9edc3;color:#76530e}
+.read{color:#b93720;display:inline-flex;align-items:center;padding:7px 11px;margin-top:auto;border-radius:4px;background:#fff0e8}
+.featured-card .read{background:#d94b29;color:white;padding:8px 12px;border-radius:6px}
+.grid{gap:18px}
+.grid .photo{height:205px}
+.grid .photo img{max-height:175px}
+.grid .card{border-top:4px solid #5474c5}
+.grid [data-cat="食品"]{border-top-color:#ed754d}
+.grid [data-cat="美容"]{border-top-color:#c966a2}
+.grid [data-cat="ファッション"]{border-top-color:#9371d2}
+.grid [data-cat="暮らし"]{border-top-color:#2aaf9d}
+.grid [data-cat="本・その他"]{border-top-color:#d9a62d}
+.filter{gap:9px}
+.filter button{border-color:#d6dfef;background:white;color:#294575;padding:9px 15px;font-weight:700;transition:background .15s}
+.filter button.active{background:#254fb6;border-color:#254fb6;color:white;box-shadow:0 3px 8px #254fb629}
+.filter button:not(.active):hover{background:#e8efff}
+.more{border:0;background:#254fb6;color:white;border-radius:7px;box-shadow:0 3px 11px #254fb624;padding:13px 27px}
+.more:hover{background:#183976}
+footer{background:#14294d;border-top:5px solid #f5b73c}
+@media(max-width:760px){
+ .top{padding:16px}.brand{font-size:35px}.nav{gap:10px}.nav a:last-child{padding:7px 11px}
+ main{padding-top:16px}.intro{padding:25px 21px;min-height:0;border-radius:11px}.intro h1{font-size:36px}
+ .intro:before{right:-130px;top:-142px}.intro:after{right:-110px;bottom:-118px}.intro p{font-size:14px}
+ .search{min-width:0;max-width:none}.section-head h2{font-size:21px}
+ .featured-card:first-child .photo{height:246px}.featured-card:first-child .photo img{max-height:211px}
+ .featured-card:first-child .card-body{padding:17px}.featured-card:first-child h3{font-size:23px}
+ .featured{gap:12px}.grid{gap:10px}.grid .photo{height:140px}.grid .photo img{max-height:115px}
+ .filter{gap:6px}.filter button{padding:7px 10px;font-size:12px}
+}
+@media(max-width:370px){.intro h1{font-size:30px}.brand{font-size:31px}.tagline{font-size:10px}.nav a:last-child{padding:6px 9px;font-size:11px}}
+
+.article-list{background:white;border:1px solid var(--line);border-radius:8px;padding:0 20px;margin-top:24px}.article-list p{border-bottom:1px solid var(--line);padding:13px 0;margin:0}.article-list p:last-child{border:0}.article-list a{color:var(--green);text-decoration:underline;font-weight:600}.article-list time{display:block;color:var(--muted);font-size:12px}.photo[hidden]{display:none!important}.featured-card:not(:first-child) .photo[hidden]{display:none!important}.footer-links a{color:inherit}
+</style>
 
 <!-- DigiCre analytics -->
 <script defer src="/assets/digicre-analytics.js"></script>
 </head>
 <body>
-<header>
-  <div class="site-header">
-    <p class="site-name">DigiCre</p>
-    <p class="site-description">ランキングで見つけた「なぜ売れてる？」を見てみるサイト</p>
-  </div>
-</header>
-<main>
-  <h1>記事一覧</h1>
+<header><div class="top"><a href="#" aria-label="DigiCre トップ"><div class="brand">Digi<span>Cre</span></div><div class="tagline">ランキングで見つけた「なぜ売れてる？」</div></a><nav class="nav" aria-label="メニュー"><a href="#latest">新着記事</a><a href="#articles">記事を探す</a></nav></div></header>
+<main><section class="intro"><div><h1>買う前に、<br><span>ちょっとレビューを。</span></h1><p>楽天で気になる商品を、購入者の声からチェック。良い点も注意点も、買う前に知っておきたい情報をまとめます。</p></div><label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="商品名・キーワードで探す" aria-label="記事を検索"></label></section>
+<section id="latest" aria-labelledby="latest-heading" hidden><div class="section-head"><h2 id="latest-heading">新着記事</h2><span>購入者レビューをチェック</span></div><div class="featured"></div></section>
+<section class="browse" id="articles" hidden><div class="section-head"><h2>記事を探す</h2><span id="count" aria-live="polite"></span></div><div class="filter" aria-label="カテゴリー"><button type="button">すべて</button><button type="button">食品</button><button type="button">美容</button><button type="button">ファッション</button><button type="button">暮らし</button><button type="button">家電・健康</button><button type="button">本・その他</button></div><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>該当する記事がありません。別のキーワードをお試しください。</p><button id="more" class="more" type="button">もっと記事を見る</button></section>
   <section class="article-list" aria-label="記事一覧">
 <!-- DIGICRE_ARTICLES_START -->
 <p><a href="https://digicre-site.pages.dev/articles/attenir-skin-clear-cleanse-oil-20261220/">【楽天大感謝祭】アテニア スキンクリア クレンズ オイル｜レビューで見る使いやすさと購入前の注意点</a> <time datetime="2026-12-20">2026.12.20</time></p>
@@ -101,21 +167,100 @@
 <!-- DIGICRE_ARTICLES_END -->
   </section>
 </main>
-<footer>© DigiCre</footer>
+<footer><div class="footer-inner"><div><div class="footer-title">DigiCre</div><div class="footer-small">購入前に役立つ、商品レビュー情報。</div></div><div class="footer-links"><a href="/privacy/">プライバシーポリシー</a></div></div></footer>
 <script>
-  // 既存の公開プログラムが日付なしのリンクを追加した場合は、記事URLの日付を表示する。
-  for (const row of document.querySelectorAll('.article-list p')) {
-    if (row.querySelector('time')) continue;
-    const link = row.querySelector('a');
-    const match = link?.pathname.match(/-(20\d{2})(\d{2})(\d{2})\/$/);
-    if (!match) continue;
-    const time = document.createElement('time');
-    time.dateTime = match.slice(1).join('-');
-    time.textContent = match.slice(1).join('.');
-    row.appendChild(time);
-  }
-</script>
 
-<div data-digicre-privacy style="text-align:center;margin:20px auto;padding:8px 12px;font:13px/1.6 system-ui,sans-serif;color:#666;"><a href="/privacy/" style="color:inherit;text-decoration:underline;">プライバシーポリシー</a></div>
+(() => {
+  const known = {"/articles/attenir-skin-clear-cleanse-oil-20261220/":{"cat":"美容","img":"https://www.attenir.co.jp/ItemImages/detail/1662-21_1.png"},"/articles/lindt-lindor-tasting-16-20261220/":{"cat":"食品","img":"https://shop.r10s.jp/lindt-chocolate/cabinet/9800606_xm.jpg"},"/articles/refa-heart-comb-aira-20261220/":{"cat":"美容","img":"https://tshop.r10s.jp/mtgec-beauty/cabinet/refa/heart_comb_aira/imgrc0117665862.jpg"},"/articles/kado-saikyozuke-review-20261213/":{"cat":"食品","img":"https://thumbnail.image.rakuten.co.jp/@0_mall/kado-select/cabinet/img/r121/tn_r121_2026end.jpg?_ex=128x128"},"/articles/matsuya-gyumeshi-review-20261204/":{"cat":"食品","img":"https://shop.r10s.jp/matsuya/cabinet/imgrc0098539057.jpg"},"/articles/zuwaigani-stick-review-20261204/":{"cat":"食品","img":"https://image.rakuten.co.jp/sorekani/cabinet/hmit2023/furrumuki/kanipo30_lp_01.jpg"},"/articles/aquagarage-pants-review-20261203/":{"cat":"ファッション","img":"https://tshop.r10s.jp/garageshop/cabinet/cw00001-/cw00080.jpg?fitin=275:275"},"/articles/darkangel-tights-review-20261203/":{"cat":"ファッション","img":"https://image.rakuten.co.jp/darkangel/cabinet/11667147/11/12670734/01216-re-251126.jpg"},"/articles/kouragumi-cut-zuwai-review-20261129/":{"cat":"食品"},"/articles/lindt-lindor-wakeari-60-review-20261126/":{"cat":"食品"},"/articles/shu-uemura-ultime8-review-20261126/":{"cat":"美容"},"/articles/masuyone-zuwai-crab-review-20261126/":{"cat":"食品"},"/articles/darkangel-ura-kimo-pants-review-20261126/":{"cat":"ファッション"},"/articles/attenir-skin-clear-cleanse-oil-review-20261108/":{"cat":"美容"},"/articles/nerus-fuwatoro-air-review-20261108/":{"cat":"暮らし"},"/articles/onestep-emergency-toilet-review-20261108/":{"cat":"暮らし"},"/articles/iidashoten-honetori-saba-review-20261108/":{"cat":"食品"},"/articles/sugoi-shukan-daijiten-review-20261108/":{"cat":"本・その他"},"/articles/tential-bakune-sweat-review-20261104/":{"cat":"ファッション"},"/articles/royce-advent-calendar-review-20261104/":{"cat":"食品"},"/articles/iwatani-dekadan3-review-20261103/":{"cat":"家電・健康"},"/articles/alsace-christmas-tree-150-review-20261103/":{"cat":"暮らし"},"/articles/aestura-atobarrier365-review-20261103/":{"cat":"美容"},"/articles/sawai-coffee-fukubukuro-review-20261025/":{"cat":"食品"},"/articles/vakuen-vacuum-container-review-20261025/":{"cat":"暮らし"},"/articles/darkangel-urakimo-tights-leggings-review-20261019/":{"cat":"ファッション"},"/articles/honjien-komenuka-powder-review-20261019/":{"cat":"食品"},"/articles/adidas-stan-smith-lo-ballet-review-20261019/":{"cat":"ファッション"},"/articles/kouragumi-benizuwai-crab-flakes-review-20261018/":{"cat":"食品"},"/articles/styleplus-ultrathin-pet-sheets-review-20261018/":{"cat":"暮らし"},"/articles/yunth-vitamin-c-serum-review-20261018/":{"cat":"美容"},"/articles/zoff-lucky-bag-2027-review-20261018/":{"cat":"ファッション"},"/articles/twist-aero-stepper-sp600-review-20261017/":{"cat":"家電・健康"},"/articles/refa-fine-bubble-u-review-20261017/":{"cat":"美容"},"/articles/red-gussuri-pajama-review-20261017/":{"cat":"ファッション"},"/articles/hitsuji-no-iranai-makura-review-20261017/":{"cat":"暮らし"},"/articles/clearage-eyelift-neo-review-20261017/":{"cat":"美容"},"/articles/iris-fuji-water-48-review-20261013/":{"cat":"食品"},"/articles/kouragumi-boneless-mackerel-review-20261013/":{"cat":"食品"},"/articles/moonyman-large-4pack-review-20261013/":{"cat":"暮らし"},"/articles/wall-chest-caster-review-20261013/":{"cat":"暮らし"},"/articles/mamypoko-pants-3pack-review-20261013/":{"cat":"暮らし"},"/articles/valx-hybrid-protein-review-20261012/":{"cat":"食品"},"/articles/sakuraku-herbal-white-review-20261012/":{"cat":"暮らし"},"/articles/oza-soda-48-review-20261012/":{"cat":"食品"},"/articles/ufit-pocket-pulse-review-20261012/":{"cat":"家電・健康"},"/articles/kiwami-seimai-blend-rice-review-20261011/":{"cat":"食品"},"/articles/brighte-eleki-lift-review-20261011/":{"cat":"美容"},"/articles/iidashoten-honetori-ginzake/":{"cat":"食品"},"/articles/wa-no-kagayaki-rice/":{"cat":"食品"},"/articles/attenir-skin-clear-cleanse-oil-350/":{"cat":"美容"},"/articles/iidashoten-honetori-saba/":{"cat":"食品"},"/articles/denroku-locabo-nuts-choco/":{"cat":"食品"},"/articles/hiorie-big-face-towel/":{"cat":"暮らし"},"/articles/pierre-dargan-review/":{"cat":"暮らし"},"/articles/tarabagani-review/":{"cat":"食品"},"/articles/fukubukuro-osechi/":{"cat":"食品"},"/articles/kouragumi-boneless-mackerel-20261003/":{"cat":"食品"}};
+  const source=document.querySelector('.article-list');
+  const latest=document.querySelector('#latest'), grid=document.querySelector('#grid'), browse=document.querySelector('#articles');
+  const query=document.querySelector('#query'), buttons=[...document.querySelectorAll('.filter button')];
+  const count=document.querySelector('#count'), more=document.querySelector('#more'), empty=document.querySelector('#empty');
+  function guess(title,path) {
+    const s=title+' '+path;
+    if(/クレンジング|美容|コーム|化粧|ヘア|リファ|シャンプー|コスメ|スキン|ブラシ|refa|cream|serum|美容液/i.test(s))return '美容';
+    if(/タイツ|パンツ|ウェア|パジャマ|靴|スニーカー|衣類|服|ファッション|シューズ|レギンス/i.test(s))return 'ファッション';
+    if(/掃除機|暖房|家電|ステッパー|マッサージ|電動|充電|イヤホン|健康|炊飯器/i.test(s))return '家電・健康';
+    if(/米|肉|魚|蟹|カニ|さば|サバ|チョコ|菓子|珈琲|コーヒー|水|飲料|食品|おせち|スイーツ|鍋|餃子|牛めし|西京漬|果物|野菜/i.test(s))return '食品';
+    if(/本|書籍|大百科|書店/i.test(s))return '本・その他';
+    return '暮らし';
+  }
+  const all=[...source.querySelectorAll('p')].map(row=>{
+    const link=row.querySelector('a[href]');if(!link)return null;
+    const url=new URL(link.getAttribute('href'),location.href);
+    if(url.origin!==location.origin||!url.pathname.startsWith('/articles/'))return null;
+    const match=url.pathname.match(/-(20\d{2})(\d{2})(\d{2})\/$/);
+    const date=row.querySelector('time')?.dateTime|| (match?match.slice(1).join('-'):'');
+    const title=link.textContent.trim(), info=known[url.pathname]||{};
+    return {url:url.href,path:url.pathname,title,date,cat:info.cat||guess(title,url.pathname),img:info.img||''};
+  }).filter(Boolean);
+  if(!all.length)return;
+  const unique=[...new Map(all.map(x=>[x.url,x])).values()];
+  unique.sort((a,b)=>b.date.localeCompare(a.date));
+  const cache=new Map();
+  let category='すべて',limit=9,renderVersion=0;
+  function element(t,cls,text) {let e=document.createElement(t);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+  function assignImage(photo,src,base){
+    try{
+      const url=new URL(src,base);if(!['http:','https:'].includes(url.protocol))return;
+      const im=element('img');im.alt='';im.loading='eager';im.decoding='async';
+      im.addEventListener('load',()=>{photo.hidden=false},{once:true});
+      im.addEventListener('error',()=>{photo.hidden=true},{once:true});
+      photo.append(im);im.src=url.href;
+    }catch(_){}
+  }
+  function getImage(item){
+    if(item.img)return Promise.resolve(item.img);
+    if(!cache.has(item.url)){
+      cache.set(item.url,fetch(item.url,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(text=>{
+        const doc=new DOMParser().parseFromString(text,'text/html');
+        const img=doc.querySelector('img.product-image, .product-image img, main article img, main img, article img');
+        return img?.getAttribute('src')||'';
+      }).catch(()=>'')); 
+    }
+    return cache.get(item.url);
+  }
+  function make(item,featured){
+    const card=element('article','card'+(featured?' featured-card':''));
+    card.dataset.cat=item.cat;
+    const a=element('a','article-link');a.href=item.url;
+    const photo=element('div','photo');photo.hidden=true;
+    const body=element('div','card-body'), meta=element('div','meta');
+    meta.append(element('span','cat',item.cat));
+    if(item.date){const time=element('time','',item.date.replaceAll('-','.'));time.dateTime=item.date;meta.append(time)}
+    const featuredNames={
+      '/articles/attenir-skin-clear-cleanse-oil-20261220/':['アテニア スキンクリア クレンズ オイル','レビューで見る使いやすさと購入前の注意点'],
+      '/articles/lindt-lindor-tasting-16-20261220/':['リンツ リンドール テイスティングセット16個入','レビューと購入前の注意点'],
+      '/articles/refa-heart-comb-aira-20261220/':['ReFa ハートコーム アイラ','レビューから見る使い心地と注意点']
+    };
+    const title=featured&&featuredNames[item.path];
+    body.append(meta,element('h3','',title?title[0]:item.title));
+    if(title)body.append(element('p','summary',title[1]));
+    body.append(element('span','read','記事を読む →'));
+    a.append(photo,body);card.append(a);
+    getImage(item).then(src=>{if(src)assignImage(photo,src,item.url)});
+    return card;
+  }
+  const featured=latest.querySelector('.featured');
+  unique.slice(0,3).forEach(item=>featured.append(make(item,true)));
+  function render(){
+    const q=query.value.trim().toLowerCase();
+    const filtering=category!=='すべて'||!!q;
+    latest.hidden=filtering;
+    const matches=unique.filter((c,i)=>(filtering||i>=3)&&(category==='すべて'||category===c.cat)&&c.title.toLowerCase().includes(q));
+    grid.replaceChildren(...matches.slice(0,limit).map(item=>make(item,false)));
+    count.textContent=filtering?matches.length+'件':'全'+unique.length+'件';
+    more.hidden=matches.length<=limit;empty.hidden=matches.length>0;
+    buttons.forEach(b=>{b.classList.toggle('active',b.textContent===category);b.setAttribute('aria-pressed',b.textContent===category?'true':'false')});
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{category=b.textContent;limit=9;render()}));
+  query.addEventListener('input',()=>{limit=9;render()});
+  more.addEventListener('click',()=>{limit+=12;render()});
+  render();
+  browse.hidden=false;
+  source.hidden=true;
+})();
+
+</script>
 </body>
 </html>
